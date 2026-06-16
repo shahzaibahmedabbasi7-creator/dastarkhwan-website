@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dastarkhwan — Recipes for Every Kitchen</title>
+<style>
+  :root {
+    --cumin: #C9622D;
+    --cumin-dark: #A8491F;
+    --cream: #FBF3E7;
+    --paper: #F7E9D7;
+    --charcoal: #2B221B;
+    --ink: #4A3B2E;
+    --sage: #7C8A5E;
+    --line: rgba(43,34,27,0.12);
+    --display-font: 'Fraunces', Georgia, serif;
+    --body-font: 'Inter', -apple-system, sans-serif;
+    --mono-font: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: var(--body-font);
+    line-height: 1.5;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    font-family: var(--display-font);
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+    color: var(--charcoal);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .logo span { color: var(--cumin); font-style: italic; }
+  .search-wrap {
+    flex: 1;
+    max-width: 420px;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 11px 16px 11px 40px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-family: var(--body-font);
+    font-size: 0.95rem;
+    color: var(--charcoal);
+  }
+  .search-wrap input:focus {
+    outline: 2px solid var(--cumin);
+    outline-offset: 1px;
+  }
+  .search-wrap::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+  .search-wrap::after {
+    content: '';
+    position: absolute;
+    left: 26px;
+    top: 60%;
+    width: 6px;
+    height: 2px;
+    background: var(--ink);
+    opacity: 0.5;
+    transform: rotate(45deg);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 24px 40px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono-font);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cumin-dark);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: var(--display-font);
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--charcoal);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--cumin);
+  }
+  .hero p {
+    margin-top: 18px;
+    font-size: 1.05rem;
+    color: var(--ink);
+    max-width: 460px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    margin-top: 28px;
+  }
+  .hero-stat .num {
+    font-family: var(--display-font);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--cumin);
+  }
+  .hero-stat .label {
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.7;
+  }
+  .hero-art {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 24px;
+    background: linear-gradient(145deg, var(--paper), #EFD9BE);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-art svg { width: 78%; height: 78%; }
+
+  /* ---------- Section labels ---------- */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 24px;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+  }
+  .section-head h2 {
+    font-family: var(--display-font);
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .section-head .tag {
+    font-family: var(--mono-font);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cumin-dark);
+  }
+
+  /* ---------- Category pills ---------- */
+  .categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .cat-pill {
+    font-family: var(--body-font);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .cat-pill:hover {
+    border-color: var(--cumin);
+    color: var(--cumin-dark);
+  }
+  .cat-pill.active {
+    background: var(--cumin);
+    border-color: var(--cumin);
+    color: var(--cream);
+  }
+
+  /* ---------- Recipe grid ---------- */
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+  }
+  .recipe-card {
+    background: var(--paper);
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(43,34,27,0.12);
+  }
+  .recipe-thumb {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.2rem;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--paper);
+  }
+  .recipe-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .recipe-thumb .cat-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(251,243,231,0.92);
+    color: var(--cumin-dark);
+    padding: 4px 10px;
+    border-radius: 999px;
+    z-index: 2;
+  }
+  .recipe-thumb .fallback-emoji {
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+  .recipe-body {
+    padding: 16px 18px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .recipe-body h3 {
+    font-family: var(--display-font);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--charcoal);
+  }
+  .recipe-meta {
+    font-family: var(--mono-font);
+    font-size: 0.75rem;
+    color: var(--ink);
+    opacity: 0.75;
+    display: flex;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  /* ---------- Recipe detail modal ---------- */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(43,34,27,0.45);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: var(--cream);
+    border-radius: 22px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .modal-head {
+    height: 220px;
+    background: linear-gradient(135deg, var(--paper), #EFD9BE);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    position: relative;
+    border-radius: 22px 22px 0 0;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+  .modal-head img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 22px 22px 0 0;
+  }
+  .modal-head .fallback-emoji {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-body { padding: 28px 32px 36px; }
+  .modal-body h2 {
+    font-family: var(--display-font);
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+  }
+  .modal-meta {
+    font-family: var(--mono-font);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cumin-dark);
+    margin-bottom: 22px;
+  }
+
+  /* Serving calculator */
+  .serving-box {
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .serving-box .label {
+    font-family: var(--body-font);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .serving-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .serving-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--cumin);
+    background: var(--cream);
+    color: var(--cumin-dark);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .serving-btn:hover { background: var(--cumin); color: var(--cream); }
+  .serving-count {
+    font-family: var(--display-font);
+    font-size: 1.4rem;
+    font-weight: 600;
+    min-width: 32px;
+    text-align: center;
+    color: var(--charcoal);
+  }
+
+  /* Order box */
+  .order-box {
+    background: linear-gradient(135deg, var(--cumin), var(--cumin-dark));
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .order-price-label {
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(251,243,231,0.75);
+    margin-bottom: 2px;
+  }
+  .order-price {
+    font-family: var(--display-font);
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--cream);
+  }
+  .order-btn {
+    font-family: var(--body-font);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 12px 26px;
+    border-radius: 999px;
+    border: none;
+    background: var(--cream);
+    color: var(--cumin-dark);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .order-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(43,34,27,0.25);
+  }
+  .order-btn:active { transform: translateY(0); }
+
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-family: var(--body-font);
+    font-size: 0.9rem;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(43,34,27,0.25);
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .modal-section h4 {
+    font-family: var(--mono-font);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cumin-dark);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ingredient-list {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+  .ingredient-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 0.95rem;
+  }
+  .ingredient-list li:last-child { border-bottom: none; }
+  .ingredient-list .amt {
+    font-family: var(--mono-font);
+    font-weight: 600;
+    color: var(--cumin-dark);
+    white-space: nowrap;
+    margin-left: 16px;
+  }
+  .steps-list {
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps-list li {
+    counter-increment: step;
+    padding: 14px 0 14px 44px;
+    position: relative;
+    border-bottom: 1px dashed var(--line);
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .steps-list li:last-child { border-bottom: none; }
+  .steps-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--cumin);
+    color: var(--cream);
+    font-family: var(--display-font);
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  footer {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    padding: 28px 24px 36px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono-font);
+    font-size: 0.75rem;
+    color: var(--ink);
+    text-align: center;
+    letter-spacing: 0.06em;
+  }
+  footer .footer-brand {
+    opacity: 0.7;
+    margin-bottom: 14px;
+  }
+  .footer-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    opacity: 0.85;
+  }
+  .footer-contact a {
+    color: var(--cumin-dark);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .footer-contact a:hover { text-decoration: underline; }
+  .footer-contact span { color: var(--ink); }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink);
+    font-family: var(--display-font);
+    font-size: 1.2rem;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-top: 36px; }
+    .hero-art { order: -1; max-width: 280px; margin: 0 auto; }
+    .header-inner { flex-wrap: wrap; }
+    .search-wrap { order: 3; flex-basis: 100%; max-width: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Dastar<span>khwan</span></div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search recipes — biryani, smoothie, fries...">
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">A Recipe For Every Table</div>
+    <h1>Cook something <em>new</em> tonight</h1>
+    <p>From smoky Karahi to crisp loaded fries to a quick green smoothie — every recipe scales to your table and walks you through, step by step.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num" id="statTotal">0</div>
+        <div class="label">Recipes</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">4</div>
+        <div class="label">Categories</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">1–12</div>
+        <div class="label">Servings</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="92" fill="#EFD9BE"/>
+      <circle cx="100" cy="100" r="68" fill="#FBF3E7" stroke="#C9622D" stroke-width="2"/>
+      <line id="clockHour" x1="100" y1="100" x2="100" y2="50" stroke="#C9622D" stroke-width="4" stroke-linecap="round"/>
+      <line id="clockMinute" x1="100" y1="100" x2="100" y2="38" stroke="#A8491F" stroke-width="3" stroke-linecap="round"/>
+      <line id="clockSecond" x1="100" y1="100" x2="100" y2="34" stroke="#7C8A5E" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="6" fill="#C9622D"/>
+      <g font-family="Inter" font-size="11" fill="#4A3B2E" font-weight="600">
+        <text x="92" y="38">12</text>
+        <text x="148" y="104">3</text>
+        <text x="92" y="172">6</text>
+        <text x="38" y="104">9</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Browse by category</h2>
+    <span class="tag">Mixed cuisine</span>
+  </div>
+  <div class="categories" id="categoryFilters"></div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2 id="gridTitle">All recipes</h2>
+    <span class="tag" id="gridCount"></span>
+  </div>
+  <div class="recipe-grid" id="recipeGrid"></div>
+</section>
+
+<footer>
+  <div class="footer-brand">Dastarkhwan — recipes scaled to your table</div>
+  <div class="footer-contact">
+    <a href="tel:+923001234567">📞 +92 300 1234567</a>
+    <a href="mailto:info@dastarkhwan.com">✉️ info@dastarkhwan.com</a>
+    <span>📍 Lahore, Pakistan</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <div class="modal-head" id="modalThumb">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <h2 id="modalTitle"></h2>
+      <div class="modal-meta" id="modalMeta"></div>
+
+      <div class="serving-box">
+        <span class="label">Servings</span>
+        <div class="serving-controls">
+          <button class="serving-btn" id="servingMinus">−</button>
+          <span class="serving-count" id="servingCount">4</span>
+          <button class="serving-btn" id="servingPlus">+</button>
+        </div>
+      </div>
+
+      <div class="order-box">
+        <div>
+          <div class="order-price-label">Estimated price</div>
+          <div class="order-price" id="orderPrice"></div>
+        </div>
+        <button class="order-btn" id="orderBtn">Order Now</button>
+      </div>
+
+      <div class="modal-section">
+        <h4>Ingredients</h4>
+        <ul class="ingredient-list" id="ingredientList"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>Method</h4>
+        <ol class="steps-list" id="stepsList"></ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Ordering coming soon — try this recipe at home for now 🍳</div>
+
+<script>
+const RECIPES = [
+  {
+    id: 1,
+    name: "Chicken Karahi",
+    category: "Desi",
+    emoji: "🍛",
+    image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&h=400&fit=crop",
+    time: "45 min",
+    difficulty: "Medium",
+    baseServings: 4,
+    pricePerServing: 600,
+    ingredients: [
+      { name: "Chicken, cut into pieces", amount: 1, unit: "kg" },
+      { name: "Tomatoes, chopped", amount: 4, unit: "" },
+      { name: "Yogurt", amount: 0.5, unit: "cup" },
+      { name: "Ginger garlic paste", amount: 1.5, unit: "tbsp" },
+      { name: "Green chilies", amount: 4, unit: "" },
+      { name: "Cooking oil", amount: 0.5, unit: "cup" },
+      { name: "Salt", amount: 1, unit: "tsp" },
+      { name: "Red chili powder", amount: 1, unit: "tsp" },
+      { name: "Fresh coriander", amount: 2, unit: "tbsp" }
+    ],
+    steps: [
+      "Heat oil in a karahi and add the chicken pieces. Fry on medium-high heat for 8-10 minutes until lightly browned.",
+      "Add ginger garlic paste and cook for 2 minutes until the raw smell goes away.",
+      "Add chopped tomatoes, salt, and red chili powder. Cook covered for 10-12 minutes until tomatoes break down.",
+      "Add yogurt and mix well. Cook on medium heat for another 8-10 minutes until oil separates.",
+      "Add green chilies and simmer for 5 minutes until chicken is fully tender.",
+      "Garnish with fresh coriander and serve hot with naan or roti."
+    ]
+  },
+  {
+    id: 2,
+    name: "Beef Biryani",
+    category: "Desi",
+    emoji: "🍚",
+    image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=600&h=400&fit=crop",
+    time: "1 hr 30 min",
+    difficulty: "Hard",
+    baseServings: 6,
+    pricePerServing: 350,
+    ingredients: [
+      { name: "Basmati rice", amount: 600, unit: "g" },
+      { name: "Beef, cubed", amount: 700, unit: "g" },
+      { name: "Yogurt", amount: 1, unit: "cup" },
+      { name: "Onions, sliced", amount: 2, unit: "" },
+      { name: "Biryani masala", amount: 2, unit: "tbsp" },
+      { name: "Cooking oil", amount: 0.75, unit: "cup" },
+      { name: "Fried onions", amount: 0.5, unit: "cup" },
+      { name: "Mint leaves", amount: 0.25, unit: "cup" },
+      { name: "Saffron milk", amount: 2, unit: "tbsp" }
+    ],
+    steps: [
+      "Marinate beef with yogurt and biryani masala for at least 30 minutes.",
+      "In a pot, fry sliced onions in oil until golden, then add the marinated beef and cook until tender, about 40 minutes.",
+      "Parboil the basmati rice separately until 70% cooked, then drain.",
+      "Layer half the rice over the cooked beef, sprinkle fried onions and mint leaves, then add the remaining rice on top.",
+      "Drizzle saffron milk over the top layer and cover with a tight lid.",
+      "Cook on low heat (dum) for 20-25 minutes, then gently mix and serve hot."
+    ]
+  },
+  {
+    id: 3,
+    name: "Loaded Cheese Fries",
+    category: "Fast Food",
+    emoji: "🍟",
+    image: "https://images.unsplash.com/photo-1585109649139-366815a0d713?w=600&h=400&fit=crop",
+    time: "25 min",
+    difficulty: "Easy",
+    baseServings: 2,
+    pricePerServing: 450,
+    ingredients: [
+      { name: "Frozen fries", amount: 400, unit: "g" },
+      { name: "Cheddar cheese, shredded", amount: 1, unit: "cup" },
+      { name: "Mayonnaise", amount: 3, unit: "tbsp" },
+      { name: "Ketchup", amount: 2, unit: "tbsp" },
+      { name: "Garlic powder", amount: 0.5, unit: "tsp" },
+      { name: "Jalapenos, chopped", amount: 2, unit: "tbsp" },
+      { name: "Black pepper", amount: 0.25, unit: "tsp" }
+    ],
+    steps: [
+      "Bake or fry the frozen fries according to package instructions until golden and crisp.",
+      "While fries cook, mix mayonnaise, ketchup, and garlic powder to make the drizzle sauce.",
+      "Arrange hot fries on a plate and sprinkle shredded cheddar cheese generously over them.",
+      "Place under a broiler for 2-3 minutes until the cheese melts completely.",
+      "Drizzle the sauce over the melted cheese and top with chopped jalapenos and black pepper.",
+      "Serve immediately while hot and crispy."
+    ]
+  },
+  {
+    id: 4,
+    name: "Zinger Burger",
+    category: "Fast Food",
+    emoji: "🍔",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=400&fit=crop",
+    time: "40 min",
+    difficulty: "Medium",
+    baseServings: 2,
+    pricePerServing: 500,
+    ingredients: [
+      { name: "Chicken fillets", amount: 2, unit: "" },
+      { name: "Flour", amount: 1, unit: "cup" },
+      { name: "Egg", amount: 1, unit: "" },
+      { name: "Breadcrumbs", amount: 1, unit: "cup" },
+      { name: "Burger buns", amount: 2, unit: "" },
+      { name: "Lettuce leaves", amount: 2, unit: "" },
+      { name: "Mayonnaise", amount: 3, unit: "tbsp" },
+      { name: "Paprika", amount: 1, unit: "tsp" },
+      { name: "Salt", amount: 1, unit: "tsp" }
+    ],
+    steps: [
+      "Season chicken fillets with salt and paprika, then coat in flour, dip in beaten egg, and coat in breadcrumbs.",
+      "Deep fry the coated fillets at medium-high heat for 6-8 minutes until golden and cooked through.",
+      "Lightly toast the burger buns on a pan until warm and slightly crisp.",
+      "Spread mayonnaise on both halves of the bun and place a lettuce leaf on the bottom half.",
+      "Place the fried chicken fillet on top of the lettuce and cover with the top bun.",
+      "Serve with fries on the side."
+    ]
+  },
+  {
+    id: 5,
+    name: "Green Detox Smoothie",
+    category: "Healthy",
+    emoji: "🥤",
+    image: "https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=600&h=400&fit=crop",
+    time: "10 min",
+    difficulty: "Easy",
+    baseServings: 1,
+    pricePerServing: 350,
+    ingredients: [
+      { name: "Spinach leaves", amount: 1, unit: "cup" },
+      { name: "Banana", amount: 1, unit: "" },
+      { name: "Greek yogurt", amount: 0.5, unit: "cup" },
+      { name: "Honey", amount: 1, unit: "tbsp" },
+      { name: "Chia seeds", amount: 1, unit: "tsp" },
+      { name: "Almond milk", amount: 1, unit: "cup" }
+    ],
+    steps: [
+      "Add spinach, banana, and almond milk to a blender.",
+      "Blend on high for 30-45 seconds until smooth and bright green.",
+      "Add Greek yogurt and honey, then blend again for 15 seconds.",
+      "Pour into a glass and sprinkle chia seeds on top.",
+      "Serve immediately, chilled."
+    ]
+  },
+  {
+    id: 6,
+    name: "Grilled Lemon Chicken Salad",
+    category: "Healthy",
+    emoji: "🥗",
+    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=400&fit=crop",
+    time: "30 min",
+    difficulty: "Easy",
+    baseServings: 2,
+    pricePerServing: 550,
+    ingredients: [
+      { name: "Chicken breast", amount: 2, unit: "" },
+      { name: "Lemon juice", amount: 2, unit: "tbsp" },
+      { name: "Olive oil", amount: 2, unit: "tbsp" },
+      { name: "Mixed lettuce leaves", amount: 3, unit: "cup" },
+      { name: "Cherry tomatoes", amount: 1, unit: "cup" },
+      { name: "Cucumber, sliced", amount: 1, unit: "" },
+      { name: "Feta cheese", amount: 0.25, unit: "cup" },
+      { name: "Black pepper", amount: 0.5, unit: "tsp" },
+      { name: "Salt", amount: 0.5, unit: "tsp" }
+    ],
+    steps: [
+      "Marinate chicken breasts with lemon juice, olive oil, salt, and pepper for 15 minutes.",
+      "Grill the chicken on a hot pan for 5-6 minutes per side until fully cooked and lightly charred.",
+      "Let the chicken rest for a few minutes, then slice it into strips.",
+      "Toss mixed lettuce, cherry tomatoes, and cucumber in a large bowl with a drizzle of olive oil.",
+      "Top the salad with sliced grilled chicken and crumbled feta cheese.",
+      "Serve immediately while the chicken is warm."
+    ]
+  },
+  {
+    id: 7,
+    name: "Vegetable Fried Rice",
+    category: "Mix",
+    emoji: "🍳",
+    image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&h=400&fit=crop",
+    time: "25 min",
+    difficulty: "Easy",
+    baseServings: 3,
+    pricePerServing: 300,
+    ingredients: [
+      { name: "Cooked rice (cold)", amount: 3, unit: "cup" },
+      { name: "Carrots, diced", amount: 1, unit: "" },
+      { name: "Green peas", amount: 0.5, unit: "cup" },
+      { name: "Spring onions, chopped", amount: 0.25, unit: "cup" },
+      { name: "Soy sauce", amount: 2, unit: "tbsp" },
+      { name: "Eggs", amount: 2, unit: "" },
+      { name: "Garlic, minced", amount: 1, unit: "tbsp" },
+      { name: "Cooking oil", amount: 2, unit: "tbsp" }
+    ],
+    steps: [
+      "Heat oil in a large wok or pan over high heat and saute garlic for 30 seconds.",
+      "Add carrots and peas, stir-fry for 2-3 minutes until slightly tender.",
+      "Push vegetables to one side, crack the eggs into the pan, and scramble them quickly.",
+      "Add the cold cooked rice and break up any clumps with a spatula.",
+      "Pour soy sauce over the rice and stir-fry everything together for 3-4 minutes.",
+      "Garnish with chopped spring onions and serve hot."
+    ]
+  },
+  {
+    id: 8,
+    name: "Chocolate Mug Cake",
+    category: "Mix",
+    emoji: "🍰",
+    image: "https://images.unsplash.com/photo-1607920591413-4ec007e70023?w=600&h=400&fit=crop",
+    time: "8 min",
+    difficulty: "Easy",
+    baseServings: 1,
+    pricePerServing: 250,
+    ingredients: [
+      { name: "Flour", amount: 4, unit: "tbsp" },
+      { name: "Cocoa powder", amount: 2, unit: "tbsp" },
+      { name: "Sugar", amount: 3, unit: "tbsp" },
+      { name: "Milk", amount: 3, unit: "tbsp" },
+      { name: "Cooking oil", amount: 2, unit: "tbsp" },
+      { name: "Baking powder", amount: 0.25, unit: "tsp" },
+      { name: "Chocolate chips", amount: 1, unit: "tbsp" }
+    ],
+    steps: [
+      "In a microwave-safe mug, mix flour, cocoa powder, sugar, and baking powder until combined.",
+      "Add milk and cooking oil to the dry ingredients and stir until smooth with no lumps.",
+      "Fold in the chocolate chips into the batter.",
+      "Microwave on high for 60-90 seconds until the cake rises and the top is just set.",
+      "Let it cool for a minute before eating directly from the mug with a spoon."
+    ]
+  },
+  {
+    id: 9,
+    name: "Chicken Shawarma Wrap",
+    category: "Fast Food",
+    emoji: "🌯",
+    image: "https://images.unsplash.com/photo-1633321088355-d0f81134ca3b?w=600&h=400&fit=crop",
+    time: "35 min",
+    difficulty: "Medium",
+    baseServings: 3,
+    pricePerServing: 400,
+    ingredients: [
+      { name: "Chicken breast strips", amount: 500, unit: "g" },
+      { name: "Yogurt", amount: 3, unit: "tbsp" },
+      { name: "Shawarma spice mix", amount: 2, unit: "tbsp" },
+      { name: "Garlic, minced", amount: 1, unit: "tbsp" },
+      { name: "Tortilla wraps", amount: 3, unit: "" },
+      { name: "Lettuce, shredded", amount: 1, unit: "cup" },
+      { name: "Garlic sauce", amount: 4, unit: "tbsp" },
+      { name: "Pickles, sliced", amount: 0.25, unit: "cup" }
+    ],
+    steps: [
+      "Marinate chicken strips with yogurt, shawarma spice mix, and garlic for at least 20 minutes.",
+      "Cook the marinated chicken in a hot pan for 8-10 minutes until fully cooked and slightly charred.",
+      "Warm the tortilla wraps on a dry pan for 20-30 seconds each side.",
+      "Spread garlic sauce over each wrap, then layer with shredded lettuce and pickles.",
+      "Add the cooked chicken strips on top and roll the wrap tightly.",
+      "Slice in half and serve warm."
+    ]
+  },
+  {
+    id: 10,
+    name: "Daal Chawal (Lentils & Rice)",
+    category: "Desi",
+    emoji: "🍲",
+    image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=600&h=400&fit=crop",
+    time: "40 min",
+    difficulty: "Easy",
+    baseServings: 4,
+    pricePerServing: 200,
+    ingredients: [
+      { name: "Yellow lentils (masoor)", amount: 1, unit: "cup" },
+      { name: "Basmati rice", amount: 2, unit: "cup" },
+      { name: "Onion, chopped", amount: 1, unit: "" },
+      { name: "Tomato, chopped", amount: 1, unit: "" },
+      { name: "Cumin seeds", amount: 1, unit: "tsp" },
+      { name: "Turmeric powder", amount: 0.5, unit: "tsp" },
+      { name: "Cooking oil", amount: 3, unit: "tbsp" },
+      { name: "Salt", amount: 1, unit: "tsp" }
+    ],
+    steps: [
+      "Rinse lentils and boil with turmeric and salt until soft, about 20 minutes.",
+      "Separately, rinse rice and boil in salted water until fully cooked, then drain.",
+      "In a pan, heat oil and add cumin seeds until they sizzle.",
+      "Add chopped onion and fry until golden, then add tomato and cook until soft.",
+      "Pour this tempering over the cooked lentils and simmer for 5 minutes.",
+      "Serve the lentils hot alongside the steamed rice."
+    ]
+  },
+  {
+    id: 11,
+    name: "Oat & Berry Overnight Jar",
+    category: "Healthy",
+    emoji: "🥣",
+    image: "https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?w=600&h=400&fit=crop",
+    time: "5 min + overnight",
+    difficulty: "Easy",
+    baseServings: 1,
+    pricePerServing: 300,
+    ingredients: [
+      { name: "Rolled oats", amount: 0.5, unit: "cup" },
+      { name: "Milk", amount: 0.75, unit: "cup" },
+      { name: "Yogurt", amount: 2, unit: "tbsp" },
+      { name: "Honey", amount: 1, unit: "tbsp" },
+      { name: "Mixed berries", amount: 0.5, unit: "cup" },
+      { name: "Chia seeds", amount: 1, unit: "tsp" }
+    ],
+    steps: [
+      "Add rolled oats, milk, yogurt, honey, and chia seeds to a jar and stir well.",
+      "Seal the jar and refrigerate overnight (at least 6 hours).",
+      "In the morning, give it a stir and top with mixed berries.",
+      "Enjoy cold, straight from the jar."
+    ]
+  },
+  {
+    id: 12,
+    name: "Beef Seekh Kebab",
+    category: "Desi",
+    emoji: "🍢",
+    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&h=400&fit=crop",
+    time: "35 min",
+    difficulty: "Medium",
+    baseServings: 4,
+    pricePerServing: 450,
+    ingredients: [
+      { name: "Minced beef", amount: 500, unit: "g" },
+      { name: "Onion, finely chopped", amount: 1, unit: "" },
+      { name: "Ginger garlic paste", amount: 1, unit: "tbsp" },
+      { name: "Green chilies, chopped", amount: 2, unit: "" },
+      { name: "Roasted cumin powder", amount: 1, unit: "tsp" },
+      { name: "Red chili powder", amount: 1, unit: "tsp" },
+      { name: "Fresh coriander, chopped", amount: 2, unit: "tbsp" },
+      { name: "Salt", amount: 1, unit: "tsp" }
+    ],
+    steps: [
+      "In a bowl, combine minced beef with onion, ginger garlic paste, green chilies, and all spices.",
+      "Mix and knead the mixture well for a few minutes until it becomes sticky and well combined.",
+      "Cover and refrigerate the mixture for at least 30 minutes to firm up.",
+      "Shape the mixture onto skewers, pressing firmly into long kebab shapes.",
+      "Grill or pan-fry the kebabs on medium-high heat, turning occasionally, for 10-12 minutes until cooked through.",
+      "Serve hot with naan, raita, and sliced onions."
+    ]
+  }
+];
+
+const CATEGORIES = ["All", "Desi", "Fast Food", "Healthy", "Mix"];
+
+let activeCategory = "All";
+let searchQuery = "";
+let currentRecipe = null;
+let currentServings = 4;
+
+const grid = document.getElementById('recipeGrid');
+const gridTitle = document.getElementById('gridTitle');
+const gridCount = document.getElementById('gridCount');
+const categoryFilters = document.getElementById('categoryFilters');
+const searchInput = document.getElementById('searchInput');
+const overlay = document.getElementById('overlay');
+const modalClose = document.getElementById('modalClose');
+
+document.getElementById('statTotal').textContent = RECIPES.length;
+
+function renderCategories() {
+  categoryFilters.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-pill' + (cat === activeCategory ? ' active' : '');
+    btn.textContent = cat;
+    btn.onclick = () => {
+      activeCategory = cat;
+      renderCategories();
+      renderGrid();
+    };
+    categoryFilters.appendChild(btn);
+  });
+}
+
+function renderGrid() {
+  let filtered = RECIPES.filter(r => {
+    const matchesCat = activeCategory === 'All' || r.category === activeCategory;
+    const matchesSearch = r.name.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCat && matchesSearch;
+  });
+
+  gridTitle.textContent = activeCategory === 'All' ? 'All recipes' : activeCategory + ' recipes';
+  gridCount.textContent = filtered.length + (filtered.length === 1 ? ' recipe' : ' recipes');
+
+  grid.innerHTML = '';
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No recipes match — try a different search.</div>';
+    return;
+  }
+
+  filtered.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'recipe-card';
+    card.onclick = () => openModal(r);
+    card.innerHTML = `
+      <div class="recipe-thumb">
+        <span class="cat-badge">${r.category}</span>
+        <img src="${r.image}" alt="${r.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <span class="fallback-emoji" style="display:none;">${r.emoji}</span>
+      </div>
+      <div class="recipe-body">
+        <h3>${r.name}</h3>
+        <div class="recipe-meta">
+          <span>⏱ ${r.time}</span>
+          <span>📊 ${r.difficulty}</span>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function formatAmount(amount, unit) {
+  // Round to 2 decimal places, strip trailing zeros
+  let val = Math.round(amount * 100) / 100;
+  let display = val % 1 === 0 ? val.toString() : val.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+  return unit ? `${display} ${unit}` : display;
+}
+
+function renderIngredients() {
+  const list = document.getElementById('ingredientList');
+  const scale = currentServings / currentRecipe.baseServings;
+  list.innerHTML = '';
+  currentRecipe.ingredients.forEach(ing => {
+    const li = document.createElement('li');
+    const scaledAmount = ing.amount * scale;
+    li.innerHTML = `<span>${ing.name}</span><span class="amt">${formatAmount(scaledAmount, ing.unit)}</span>`;
+    list.appendChild(li);
+  });
+}
+
+function renderOrderPrice() {
+  const total = currentRecipe.pricePerServing * currentServings;
+  document.getElementById('orderPrice').textContent = `Rs. ${total.toLocaleString()}`;
+}
+
+function openModal(recipe) {
+  currentRecipe = recipe;
+  currentServings = recipe.baseServings;
+
+  document.getElementById('modalThumb').innerHTML = `
+    <img src="${recipe.image}" alt="${recipe.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    <span class="fallback-emoji" style="display:none;">${recipe.emoji}</span>
+    <button class="modal-close" id="modalClose">✕</button>
+  `;
+  document.getElementById('modalThumb').querySelector('.modal-close').onclick = closeModal;
+
+  document.getElementById('modalTitle').textContent = recipe.name;
+  document.getElementById('modalMeta').textContent = `${recipe.category} · ${recipe.time} · ${recipe.difficulty}`;
+  document.getElementById('servingCount').textContent = currentServings;
+
+  renderIngredients();
+  renderOrderPrice();
+
+  const stepsList = document.getElementById('stepsList');
+  stepsList.innerHTML = '';
+  recipe.steps.forEach(step => {
+    const li = document.createElement('li');
+    li.textContent = step;
+    stepsList.appendChild(li);
+  });
+
+  overlay.classList.add('open');
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+}
+
+document.getElementById('servingMinus').onclick = () => {
+  if (currentServings > 1) {
+    currentServings--;
+    document.getElementById('servingCount').textContent = currentServings;
+    renderIngredients();
+    renderOrderPrice();
+  }
+};
+
+document.getElementById('servingPlus').onclick = () => {
+  if (currentServings < 12) {
+    currentServings++;
+    document.getElementById('servingCount').textContent = currentServings;
+    renderIngredients();
+    renderOrderPrice();
+  }
+};
+
+let toastTimeout;
+document.getElementById('orderBtn').onclick = () => {
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('show'), 2800);
+};
+
+overlay.onclick = (e) => {
+  if (e.target === overlay) closeModal();
+};
+
+searchInput.addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  renderGrid();
+});
+
+renderCategories();
+renderGrid();
+
+// Live clock
+function updateClock() {
+  const now = new Date();
+  const hours = now.getHours() % 12;
+  const minutes = now.getMinutes();
+  const seconds = now.getSeconds();
+
+  const hourAngle = (hours + minutes / 60) * 30; // 360/12
+  const minuteAngle = (minutes + seconds / 60) * 6; // 360/60
+  const secondAngle = seconds * 6;
+
+  setHand('clockHour', hourAngle, 30);
+  setHand('clockMinute', minuteAngle, 42);
+  setHand('clockSecond', secondAngle, 46);
+}
+
+function setHand(id, angleDeg, length) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const rad = (angleDeg - 90) * (Math.PI / 180);
+  const x2 = 100 + length * Math.cos(rad);
+  const y2 = 100 + length * Math.sin(rad);
+  el.setAttribute('x2', x2.toFixed(2));
+  el.setAttribute('y2', y2.toFixed(2));
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+</script>
+
+</body>
+</html>
